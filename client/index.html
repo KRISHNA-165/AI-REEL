@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KineticMontage - AI Editorial Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2f3133",
+                        "inverse-on-surface": "#f0f0f3",
+                        "surface-container-highest": "#e2e2e5",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eeeef0",
+                        "on-primary-container": "#004e3e",
+                        "inverse-primary": "#8ad5bd",
+                        "on-secondary-fixed-variant": "#13503c",
+                        "on-background": "#1a1c1e",
+                        "on-secondary-container": "#346d57",
+                        "primary-container": "#75c0a9",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#aecae4",
+                        "tertiary": "#476178",
+                        "tertiary-container": "#9ab5cf",
+                        "on-tertiary-fixed": "#001e31",
+                        "on-surface-variant": "#3f4945",
+                        "on-secondary-fixed": "#002116",
+                        "secondary": "#306953",
+                        "secondary-fixed": "#b3efd3",
+                        "on-tertiary-container": "#2c475d",
+                        "surface": "#f9f9fc",
+                        "outline": "#6f7975",
+                        "on-primary": "#ffffff",
+                        "background": "#f9f9fc",
+                        "tertiary-fixed": "#cce5ff",
+                        "secondary-container": "#b1edd1",
+                        "surface-dim": "#dadadc",
+                        "on-primary-fixed": "#002018",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#a5f2d9",
+                        "surface-variant": "#e2e2e5",
+                        "on-tertiary-fixed-variant": "#2f495f",
+                        "surface-container-low": "#f3f3f6",
+                        "surface-container-high": "#e8e8ea",
+                        "surface-tint": "#186a57",
+                        "primary-fixed-dim": "#8ad5bd",
+                        "secondary-fixed-dim": "#98d3b8",
+                        "primary": "#186a57",
+                        "surface-bright": "#f9f9fc",
+                        "on-surface": "#1a1c1e",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#005141",
+                        "outline-variant": "#bec9c3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-effect { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .electric-gradient { background: linear-gradient(135deg, #186a57 0%, #75c0a9 100%); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#f9f9fc]/60 dark:bg-[#0c0c0e]/60 backdrop-blur-xl flex justify-between items-center px-8 h-20 w-full shadow-[0_20px_40px_rgba(24,106,87,0.08)]">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold italic tracking-tighter text-[#186a57] dark:text-[#75c0a9] font-['Plus_Jakarta_Sans']">KineticMontage</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-[#186a57] dark:text-[#75c0a9] font-semibold transition-opacity hover:opacity-80" href="#">Generator</a>
+<a class="text-[#3f4945] dark:text-[#a1aca8] transition-opacity hover:opacity-80" href="#">Library</a>
+<a class="text-[#3f4945] dark:text-[#a1aca8] transition-opacity hover:opacity-80" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity">account_circle</button>
+</div>
+</nav>
+<main class="pt-32 pb-20 px-8 max-w-[1440px] mx-auto min-h-screen">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+<!-- Left Column: Generator Form -->
+<div class="lg:col-span-5 flex flex-col gap-8">
+<header class="flex flex-col gap-2">
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Modern Electric Studio</span>
+<h1 class="text-5xl font-extrabold tracking-tight text-on-surface leading-tight">Create Kinetic <br/><span class="text-primary italic">Visual Reels.</span></h1>
+</header>
+<div class="bg-surface-container-lowest rounded-3xl p-8 shadow-[0_40px_80px_rgba(24,106,87,0.04)] flex flex-col gap-6">
+<div class="space-y-4">
+<div class="group">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Product Name</label>
+<input id="title" class="w-full px-5 py-4 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary-container text-on-surface transition-all placeholder:text-outline-variant" placeholder="e.g. Lumina Smart Watch" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="group">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Audience</label>
+<select id="audience" class="w-full px-5 py-4 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary-container text-on-surface transition-all">
+<option value="Homeowners">Homeowners</option>
+<option value="Students">Students</option>
+<option value="Working Professionals">Working Professionals</option>
+<option value="Families">Families</option>
+<option value="Luxury Buyers">Luxury Buyers</option>
+</select>
+</div>
+<div class="group">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Tone</label>
+<select id="tone" class="w-full px-5 py-4 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary-container text-on-surface transition-all">
+<option value="Premium">Premium</option>
+<option value="Urgency Sale">Urgency Sale</option>
+<option value="Luxury">Luxury</option>
+<option value="Friendly">Friendly</option>
+<option value="Festive">Festive</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="group">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Motion Mode</label>
+<select id="motion-mode" class="w-full px-5 py-4 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary-container text-on-surface transition-all">
+<option value="standard">Standard</option>
+<option value="premium">Premium AI Scene Clips</option>
+</select>
+</div>
+<div class="group">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Render Engine</label>
+<select id="render-engine" class="w-full px-5 py-4 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary-container text-on-surface transition-all">
+<option value="ffmpeg">FFmpeg Renderer</option>
+<option value="remotion">Remotion Architecture Mode</option>
+</select>
+</div>
+</div>
+<div class="group">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Reel Duration</label>
+<select id="duration" class="w-full px-5 py-4 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary-container text-on-surface transition-all">
+<option value="10">10 seconds · fast hook</option>
+<option value="15" selected>15 seconds · balanced storytelling</option>
+<option value="30">30 seconds · deeper product pitch</option>
+</select>
+</div>
+<div class="group">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Image URLs</label>
+<textarea id="image" class="w-full px-5 py-4 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary-container text-on-surface transition-all placeholder:text-outline-variant" placeholder="Paste high-res product URLs here..." rows="4"></textarea>
+</div>
+<div class="group">
+<label class="block text-[11px] font-bold uppercase tracking-wider text-on-surface-variant mb-2">Description / Highlights</label>
+<textarea id="details" class="w-full px-5 py-4 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary-container text-on-surface transition-all placeholder:text-outline-variant" placeholder="Add features, target audience or custom messages..." rows="3"></textarea>
+</div>
+</div>
+<button id="generate-btn" onclick="generate()" class="electric-gradient text-white font-bold py-5 rounded-full flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-95 transition-all shadow-lg">
+<span class="material-symbols-outlined" data-weight="fill">auto_awesome</span>
+<span>Generate Reel</span>
+<div id="spinner" class="animate-spin hidden h-5 w-5 border-2 border-white border-t-transparent rounded-full ml-2"></div>
+</button>
+<!-- Feature Highlights Section -->
+<div class="mt-4 flex flex-col gap-3">
+<div class="flex items-center gap-2 px-1">
+<span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-on-surface-variant/60">Feature Highlights</span>
+<div class="h-px flex-1 bg-outline-variant/20"></div>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-pink-50 dark:bg-pink-900/10 p-4 rounded-2xl flex flex-col gap-2 border border-pink-100/50">
+<span class="material-symbols-outlined text-pink-500 text-lg">trending_up</span>
+<div class="flex flex-col">
+<span class="text-[9px] font-black uppercase tracking-wider text-pink-600">Trending Audio</span>
+<p class="text-[10px] leading-tight text-pink-800/70 font-medium">Viral sounds synced automatically.</p>
+</div>
+</div>
+<div class="bg-orange-50 dark:bg-orange-900/10 p-4 rounded-2xl flex flex-col gap-2 border border-orange-100/50">
+<span class="material-symbols-outlined text-orange-500 text-lg">equalizer</span>
+<div class="flex flex-col">
+<span class="text-[9px] font-black uppercase tracking-wider text-orange-600">Sound Sync</span>
+<p class="text-[10px] leading-tight text-orange-800/70 font-medium">Beats perfectly aligned to frames.</p>
+</div>
+</div>
+<div class="bg-purple-50 dark:bg-purple-900/10 p-4 rounded-2xl flex flex-col gap-2 border border-purple-100/50">
+<span class="material-symbols-outlined text-purple-500 text-lg">auto_fix_high</span>
+<div class="flex flex-col">
+<span class="text-[9px] font-black uppercase tracking-wider text-purple-600">Premium Filters</span>
+<p class="text-[10px] leading-tight text-purple-800/70 font-medium">Studio-grade color grading.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-3xl p-6 border border-outline-variant/10">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></div>
+<span class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Editorial Tip</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">High-contrast images with centered subjects produce the best kinetic transitions. Try using "Electric Pulse" mood for tech products.</p>
+</div>
+<div class="bg-[#0f172a] text-white rounded-3xl p-6 shadow-[0_30px_60px_rgba(15,23,42,0.18)]">
+<div class="flex items-center justify-between mb-4">
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">Hackathon Checklist</span>
+<span class="text-xs text-white/60">Live PoC Ready</span>
+</div>
+<div class="grid grid-cols-2 gap-3 text-sm">
+<div class="rounded-2xl bg-white/5 p-4">
+<p class="text-white/60 text-[11px] uppercase font-bold tracking-wider mb-1">AI Layer</p>
+<p>Vision-guided scene planning</p>
+</div>
+<div class="rounded-2xl bg-white/5 p-4">
+<p class="text-white/60 text-[11px] uppercase font-bold tracking-wider mb-1">Explainability</p>
+<p>Confidence + reasons per scene</p>
+</div>
+<div class="rounded-2xl bg-white/5 p-4">
+<p class="text-white/60 text-[11px] uppercase font-bold tracking-wider mb-1">Cost</p>
+<p>GenAI scenes + AI clips + FFmpeg</p>
+</div>
+<div class="rounded-2xl bg-white/5 p-4">
+<p class="text-white/60 text-[11px] uppercase font-bold tracking-wider mb-1">Security</p>
+<p>No hardcoded keys</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Results Area -->
+<div class="lg:col-span-7 h-full">
+<div class="bg-tertiary-container/10 glass-effect rounded-[2.5rem] p-10 h-full min-h-[700px] flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Background Decorative Shapes -->
+<div class="absolute -top-20 -right-20 w-80 h-80 bg-primary-container/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-20 -left-20 w-80 h-80 bg-tertiary-fixed-dim/20 rounded-full blur-3xl"></div>
+<!-- Result Content (Asymmetric Layout) -->
+<div class="w-full flex flex-col md:flex-row gap-12 items-center relative z-10">
+<!-- Mobile Mockup Silhouette -->
+<div class="relative group">
+<div class="absolute -inset-1.5 bg-gradient-to-tr from-primary to-primary-container rounded-[3rem] blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+<div class="relative bg-inverse-surface w-[300px] h-[600px] rounded-[2.8rem] border-[8px] border-inverse-surface shadow-2xl overflow-hidden ring-1 ring-white/10">
+<img id="placeholder-image" class="w-full h-full object-cover transition-opacity duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAec4z-qFOQiTT6OOyCpZ7cbnj-lrZlrEsB3skf6UMAg4I74lYpMkLstdeIoKDH2G4sL5Ryur_12CmMV3gZMU4XNqVIa8U1WCnx2G7YA29y4T8N4fFfuDM-bFrHLTlYmRDaDXBCkVBXSYXBcx36Qbc93Bip5zX5bPWzxRPIfCF4siWjWUwZUQI79op0rt15PAPrIhGZM2SS6Dg_B-EvI1yXj8g4fCWqfveSIy-lqCAUSeQS82y01tufoXam_BUwVV38O7M08m8Bh8"/>
+<!-- Video Overlay UI -->
+<div id="placeholder-overlay" class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex flex-col justify-end p-6">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container">play_arrow</span>
+</div>
+<div class="h-1 flex-1 bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-2/3"></div>
+</div>
+</div>
+<p class="text-white text-xs font-medium">Kinetic Preview — 0:00</p>
+</div>
+<video id="video" class="hidden absolute inset-0 w-full h-full object-cover z-10" controls></video>
+</div>
+</div>
+<!-- Metadata & Actions -->
+<div class="flex-1 flex flex-col gap-6">
+
+<div id="structure-container" class="hidden space-y-2 relative">
+<div class="absolute right-0 top-0 bg-primary/10 text-primary text-[9px] uppercase font-bold tracking-widest py-1 px-2 rounded-md">✨ AI Engineered</div>
+<h3 class="text-2xl font-bold tracking-tight text-on-surface">Curated Scene Selection</h3>
+<div id="structure-text" class="text-on-surface-variant text-sm leading-relaxed mt-2 p-4 bg-surface-container-highest/50 rounded-xl"></div>
+</div>
+
+<div id="explainability-container" class="hidden bg-surface-container-lowest/80 glass-effect p-6 rounded-2xl flex flex-col gap-4 relative">
+<div class="absolute right-4 top-4 bg-primary/10 text-primary text-[9px] uppercase font-bold tracking-widest py-1 px-2 rounded-md">Explainable AI</div>
+<div class="flex flex-wrap items-center gap-3">
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary">Confidence & Reasoning</span>
+<span id="overall-confidence" class="text-xs font-semibold text-on-surface-variant"></span>
+<span id="model-mode" class="text-xs font-semibold text-on-surface-variant"></span>
+</div>
+<div id="explainability-text" class="space-y-3"></div>
+</div>
+
+<div id="pipeline-container" class="hidden bg-surface-container-lowest/80 glass-effect p-6 rounded-2xl flex flex-col gap-4 relative">
+<div class="absolute right-4 top-4 bg-primary/10 text-primary text-[9px] uppercase font-bold tracking-widest py-1 px-2 rounded-md">Hybrid Stack</div>
+<div class="flex flex-wrap items-center gap-3">
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary">Generation Pipeline</span>
+<span id="renderer-badge" class="text-xs font-semibold text-on-surface-variant"></span>
+<span id="motion-badge" class="text-xs font-semibold text-on-surface-variant"></span>
+</div>
+<div id="pipeline-text" class="space-y-3 text-sm text-on-surface-variant"></div>
+</div>
+
+<div id="description-container" class="hidden bg-surface-container-lowest/80 glass-effect p-6 rounded-2xl flex flex-col gap-4 relative">
+<div class="absolute right-4 top-4 bg-primary/10 text-primary text-[9px] uppercase font-bold tracking-widest py-1 px-2 rounded-md">✨ AI Generated</div>
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary">Smart Caption</span>
+<button class="flex items-center gap-2 text-xs font-bold text-primary hover:opacity-70 transition-opacity">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+                                        COPY
+                                    </button>
+</div>
+<div id="description-text" class="text-sm text-on-surface-variant italic leading-relaxed"></div>
+</div>
+
+<div class="flex gap-3 mt-auto">
+<button class="flex-1 px-6 py-4 bg-surface-container-highest rounded-full text-sm font-bold text-on-surface-variant hover:bg-surface-container-high transition-colors">
+                                    Download MP4
+                                </button>
+<button class="flex-1 px-6 py-4 border-2 border-primary-container text-primary text-sm font-bold rounded-full hover:bg-primary-container/10 transition-colors">
+                                    Edit Scenes
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB -->
+<button class="fixed bottom-10 right-10 w-16 h-16 electric-gradient rounded-full shadow-2xl flex items-center justify-center text-white z-50 hover:scale-110 transition-transform active:scale-95 lg:hidden">
+<span class="material-symbols-outlined" data-weight="fill">add</span>
+</button>
+<script src="app.js"></script>
+</body></html>
